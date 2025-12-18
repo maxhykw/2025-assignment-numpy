@@ -37,10 +37,17 @@ def max_index(X):
         If the input is not a numpy array or
         if the shape is not 2D.
     """
-    i = 0
-    j = 0
+    if not isinstance(X, np.ndarray):
+        raise ValueError("Input must be a numpy array")
 
-    # TODO
+    if X.ndim != 2:
+        raise ValueError("Input array must be 2D")
+
+    # The argmax function returns the index of the maximum value in the
+    # flattened array. We use unravel_index to convert this back to 2D
+    # coordinates (i, j).
+    max_idx_flat = np.argmax(X)
+    i, j = np.unravel_index(max_idx_flat, X.shape)
 
     return i, j
 
@@ -64,4 +71,11 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+
+    # We create an array of integers from 1 to n_terms
+    n = np.arange(1, n_terms + 1)
+
+    # Compute the terms (4n^2) / (4n^2 - 1)
+    term = (4 * n ** 2) / (4 * n ** 2 - 1)
+
+    return 2.0 * np.prod(term)
